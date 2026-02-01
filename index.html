@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A quick question…</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        font-family: Arial, sans-serif;
+        text-align: center;
+        color: white;
+        overflow: hidden;
+    }
+
+    .container {
+        position: relative;
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 2.2em;
+        margin-bottom: 40px;
+    }
+
+    button {
+        padding: 15px 28px;
+        font-size: 1.1em;
+        margin: 12px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    #yes {
+        background-color: #28a745;
+        color: white;
+    }
+
+    #no {
+        background-color: #dc3545;
+        color: white;
+        position: relative;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Would you go on a date with me? 🙂</h1>
+    <button id="yes">Yes</button>
+    <button id="no">No</button>
+</div>
+
+<script>
+    const noBtn = document.getElementById('no');
+
+    function moveButton() {
+        const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+        const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+
+        const x = Math.random() * maxX;
+        const y = Math.random() * maxY;
+
+        noBtn.style.position = "absolute";
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    }
+
+    noBtn.addEventListener('touchstart', moveButton);
+    noBtn.addEventListener('mouseover', moveButton);
+
+    document.getElementById('yes').onclick = () => {
+        document.body.innerHTML = `
+            <h1>Nice 😄</h1>
+            <p>I'll text you the details.</p>
+        `;
+    };
+</script>
+
+</body>
+</html>
